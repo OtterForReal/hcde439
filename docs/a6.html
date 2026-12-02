@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Assignment 6 - Talking to the Web!</title>
+
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <h1>Assignment 6: Talking to the Web!</h1>
+
+  <h2>Space Adventure</h2>
+
+  <p>
+    In this assignment, I created a space shooting game
+    using Arduino, p5.js, and WebSerial. The player uses
+    a physical joystick to move a spaceship left and right
+    and presses the spacebar to shoot asteroids.
+  </p>
+
+  <p>
+    When the player shoots, the physical LED turns on.
+    When the player releases the spacebar, the LED turns off.
+    The Arduino and the webpage communicate with each other
+    through serial communication.
+  </p>
+
+  <h2>1. Schematic</h2>
+
+  <img src="A6/schematic.jpg" width="600"
+       alt="Circuit schematic">
+
+  <p>
+    The joystick is powered by the Arduino's 5V and GND pins.
+    VRx is connected to analog pin A0 to control the
+    spaceship's horizontal movement. SW is connected to
+    digital pin 13 to restart the game after game over.
+    VRy is not connected because the spaceship only
+    moves horizontally. (Originally I try to move vertically,
+    but it seems like the y-axis value is not reading correctly,
+    I think the joystick has some issue in it.)
+  </p>
+
+  <p>
+    The LED is connected to PWM pin 5 through a
+    220-ohm resistor. The negative side of the LED
+    is connected to GND.
+  </p>
+
+
+  <h2>2. Circuit</h2>
+
+  <img src="A6/A6 circuit1.jpg" width="500"
+       alt="Circuit photo 1">
+
+  <p>
+    This photo shows my Arduino, breadboard,
+    joystick, LED, resistor, and jumper wires.
+  </p>
+
+  <img src="A6/A6 circuit2.jpg" width="500"
+       alt="Circuit photo 2">
+
+  <p>
+    A second view of the physical circuit and wiring.
+  </p>
+
+  <h2>3. Calculations and Design Choices</h2>
+
+  <h3>LED Resistor</h3>
+
+  <p>
+    I used a 220-ohm resistor to limit the current
+    flowing through the LED. Assuming the Arduino
+    output voltage is 5V and the red LED has a
+    forward voltage of approximately 2V:
+  </p>
+
+  <p>V = IR</p>
+
+  <p>R = V / I</p>
+
+  <p>R = (5 - 2) / 0.015 = 200 ohms</p>
+
+  <p>
+    I chose a 220-ohm resistor, which is a standard
+    resistor value close to 200 ohms.
+  </p>
+
+  <p>I = (5 - 2) / 220</p>
+
+  <p>I = 0.0136A = 13.6mA (<20mA) safe</p>
+
+  <h3>Joystick Input</h3>
+
+  <p>
+    The Arduino reads the joystick using analogRead().
+    The input value ranges from 0 to 1023.
+    The resting position is usually around 512.
+  </p>
+
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>Joystick Position</th>
+      <th>Approximate Value</th>
+    </tr>
+    <tr>
+      <td>One end</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Center</td>
+      <td>512</td>
+    </tr>
+    <tr>
+      <td>Other end</td>
+      <td>1023</td>
+    </tr>
+  </table>
+
+  <p>
+    I used automatic calibration to record the joystick's
+    resting position when the Arduino connects to the
+    webpage.
+  </p>
+
+  <p>
+    I also used a dead zone of 40 to prevent the spaceship
+    from moving when the joystick is near its center. So the movement
+    won't be too sensitive on moving.
+    The movement speed is set to 6.
+  </p>
+
+
+  <h2>4. Firmware</h2>
+
+  <p>
+    The Arduino reads the joystick's horizontal position
+    and button state. It sends both values to the webpage
+    through serial communication at 9600 baud.
+  </p>
+
+  <pre><code>
+// Set the joystick horizontal input pin
+const int xPin = A0;
+
+// Set the joystick button pin
+const int buttonPin = 13;
+
+// Set the LED output pin
+const int ledPin = 5;
+
+// Run once when Arduino starts
+void setup() {
+  // Start serial communication
+  Serial.begin(9600);
+
+  // Set the joystick as an input
+  pinMode(xPin, INPUT);
+
+  // Set the button as an input with an internal pull-up resistor
+  pinMode(buttonPin, INPUT_PULLUP);
+
+  // Set the LED as an output
+  pinMode(ledPin, OUTPUT);
+
+  // Turn off the LED at the beginning
+  analogWrite(ledPin, 0);
+}
+
+// Repeat continuously
+void loop() {
+  // Read the horizontal joystick position
+  int xValue = analogRead(xPin);
+
+  // Read the joystick button state
+  int buttonValue = digitalRead(buttonPin);
+
+  // Send the joystick position
+  Serial.print(xValue);
+
+  // Separate the two input values
+  Serial.print(",");
+
+  // Send the button state
+  Serial.println(buttonValue);
+
+  // Check if the webpage has sent data
+  if (Serial.available() > 0) {
+    // Read the incoming brightness value
+    int inByte = Serial.read();
+
+    // Control the physical LED
+    analogWrite(ledPin, inByte);
+  }
+
+  // Wait 50 milliseconds before reading again
+  delay(50);
+}
+  </code></pre>
+
+
+  <h2>5. JavaScript Code</h2>
+
+  <p>
+    The webpage receives joystick values from the Arduino
+    and uses them to move the spaceship. When the player
+    presses the spacebar to shoot, the webpage sends 255
+    to the Arduino. When the spacebar is released,
+    it sends 0.
+  </p>
+
+  <p>
+    The player starts with 3 lives and earns
+    10 points for each destroyed asteroid.
+    The game ends when the player loses all 3 lives.
+  </p>
+
+  <p>
+    <a href="A6/index.js" target="_blank">
+      View Full JavaScript Code
+    </a>
+  </p>
+
+  <p>
+    <a href="A6/index.html" target="_blank">
+      View Interactive Game
+    </a>
+  </p>
+
+  <h2>6. Circuit and Webpage Operation</h2>
+
+  <video width="600" controls>
+    <source src="A6/A6 webpage operation.mp4"
+            type="video/mp4">
+    Your browser does not support video.
+  </video>
+
+  <p>
+    This video demonstrates the Space Adventure game
+    and its physical Arduino controller.
+    The joystick controls the spaceship's horizontal
+    movement, and the LED provides physical feedback
+    when the player shoots.
+  </p>
+
+  <p>
+    <a href="A6/index.html" target="_blank">
+      Play Space Adventure
+    </a>
+  </p>
+
+  <h2>7. Challenges and AI Usage</h2>
+
+  <p>
+    Originally, I wanted to create a game where the
+    spaceship could move in all four directions.
+    However, the joystick's Y-axis readings were unstable,
+    which caused the spaceship to move automatically.
+  </p>
+
+  <p>
+    I changed my design to a scrolling space shooting game
+    where the spaceship only moves left and right.
+    I also added calibration and a dead zone to reduce
+    unwanted movement.
+  </p>
+
+  <p>
+    I used ChatGPT to help develop the JavaScript code especially for the 
+    make the obstacles and have the score system. troubleshoot joystick readings.
+  </p>
+
+  <p>
+    <a href="index.html">Back to Home</a>
+  </p>
