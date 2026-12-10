@@ -1,0 +1,988 @@
+
+/* ==================================================
+   LITTLE BARK - FINAL PROJECT DOCUMENTATION
+   HCDE 439
+   ================================================== */
+
+
+/* 1. COLOR PALETTE */
+
+:root {
+
+    --grass: #91B967;
+    --dark-grass: #83AA5C;
+    --light-grass: #A3C779;
+
+    --forest: #354E26;
+    --green: #587B40;
+
+    --cream: #F5EDD8;
+    --wood: #C29B69;
+    --dark-wood: #65472F;
+    --border: #4C392B;
+
+    --gold: #EFC76B;
+    --red: #A64035;
+
+    --text: #4C392B;
+
+    --pixel-font: "Press Start 2P", monospace;
+    --body-font: "Nunito", Arial, sans-serif;
+}
+
+
+/* 2. GLOBAL PAGE STYLE */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+
+    margin: 0;
+
+    color: var(--text);
+
+    font-family: var(--body-font);
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    background-color: var(--grass);
+
+    /* Pixel-style grass texture */
+
+    background-image:
+        linear-gradient(
+            var(--dark-grass) 2px,
+            transparent 2px
+        ),
+        linear-gradient(
+            90deg,
+            var(--light-grass) 2px,
+            transparent 2px
+        );
+
+    background-size: 48px 48px;
+}
+
+a {
+    color: var(--forest);
+}
+
+a:focus-visible,
+button:focus-visible {
+
+    outline: 3px dashed var(--forest);
+
+    outline-offset: 5px;
+}
+
+
+/* 3. TOP BAR */
+
+.top-bar {
+
+    background: var(--border);
+
+    color: var(--cream);
+
+    padding: 18px 5%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    border-bottom: 5px solid var(--wood);
+}
+
+.top-bar span {
+
+    font-family: var(--pixel-font);
+
+    font-size: 10px;
+
+    color: var(--gold);
+}
+
+.back-link {
+
+    color: var(--cream);
+
+    font-weight: 800;
+
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+
+/* 4. MAIN DOCUMENTATION CONTAINER */
+
+.documentation {
+
+    width: 92%;
+
+    max-width: 1100px;
+
+    margin: 40px auto 60px;
+}
+
+
+/* 5. HERO SECTION */
+
+.hero {
+
+    text-align: center;
+
+    background: var(--cream);
+
+    border: 6px solid var(--border);
+
+    outline: 4px solid var(--wood);
+
+    box-shadow: 8px 8px 0 var(--dark-grass);
+
+    padding: 45px 20px;
+}
+
+.eyebrow {
+
+    font-family: var(--pixel-font);
+
+    color: var(--dark-wood);
+
+    font-size: 10px;
+
+    line-height: 2;
+}
+
+#thorSprite {
+
+    width: 192px;
+
+    height: 136px;
+
+    image-rendering: pixelated;
+
+    margin: 20px auto;
+
+    display: block;
+}
+
+.hero h1 {
+
+    font-family: var(--pixel-font);
+
+    color: var(--forest);
+
+    font-size: clamp(25px, 5vw, 48px);
+
+    line-height: 1.6;
+
+    margin: 20px 0 15px;
+
+    text-shadow: 3px 3px 0 #D5DDBF;
+}
+
+.hero h2 {
+
+    font-family: var(--pixel-font);
+
+    color: var(--dark-wood);
+
+    font-size: clamp(12px, 2vw, 20px);
+
+    line-height: 1.8;
+
+    margin: 0 0 20px;
+}
+
+.author {
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+.tagline {
+
+    font-size: 18px;
+
+    color: var(--dark-wood);
+
+    margin-bottom: 30px;
+}
+
+
+/* 6. GAME-STYLE BUTTONS */
+
+.game-button,
+.small-button {
+
+    display: inline-block;
+
+    background: var(--green);
+
+    color: var(--cream);
+
+    border: 3px solid var(--forest);
+
+    box-shadow: 4px 4px 0 var(--border);
+
+    font-family: var(--pixel-font);
+
+    text-decoration: none;
+
+    text-align: center;
+
+    line-height: 1.8;
+
+    transition:
+        transform 0.15s,
+        background 0.15s,
+        box-shadow 0.15s;
+}
+
+.game-button {
+
+    padding: 15px 24px;
+
+    font-size: 12px;
+}
+
+.small-button {
+
+    padding: 12px;
+
+    font-size: 9px;
+}
+
+.game-button:hover,
+.small-button:hover {
+
+    background: var(--forest);
+
+    transform: translate(-2px, -2px);
+
+    box-shadow: 6px 6px 0 var(--border);
+}
+
+.game-button:active,
+.small-button:active {
+
+    transform: translate(3px, 3px);
+
+    box-shadow: 1px 1px 0 var(--border);
+}
+
+
+/* 7. SECTION NAVIGATION */
+
+.section-navigation {
+
+    position: sticky;
+
+    top: 10px;
+
+    z-index: 10;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin: 35px 0;
+
+    padding: 12px;
+
+    background: var(--dark-wood);
+
+    border: 4px solid var(--border);
+
+    box-shadow: 4px 4px 0 #739A50;
+}
+
+.section-navigation a {
+
+    color: var(--cream);
+
+    text-decoration: none;
+
+    padding: 7px 12px;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+.section-navigation a:hover {
+
+    background: var(--cream);
+
+    color: var(--forest);
+}
+
+
+/* 8. DOCUMENTATION PANELS */
+
+.wood-panel {
+
+    background: var(--cream);
+
+    border: 5px solid var(--border);
+
+    outline: 3px solid var(--wood);
+
+    box-shadow: 6px 6px 0 #739A50;
+
+    padding: 35px;
+
+    margin-bottom: 35px;
+}
+
+.section-label {
+
+    display: inline-block;
+
+    background: var(--dark-wood);
+
+    color: var(--gold);
+
+    padding: 9px 12px;
+
+    font-family: var(--pixel-font);
+
+    font-size: 9px;
+
+    line-height: 1.6;
+}
+
+.wood-panel h2 {
+
+    font-family: var(--pixel-font);
+
+    font-size: clamp(15px, 2vw, 21px);
+
+    color: var(--forest);
+
+    line-height: 1.8;
+
+    margin: 25px 0;
+
+    padding-bottom: 18px;
+
+    border-bottom: 3px dashed var(--wood);
+}
+
+h3 {
+
+    font-size: 23px;
+
+    color: var(--forest);
+
+    line-height: 1.5;
+
+    margin-top: 30px;
+}
+
+h4 {
+
+    color: var(--forest);
+
+    margin: 10px 0;
+}
+
+p {
+    margin: 15px 0;
+}
+
+
+/* 9. IMAGES AND VIDEO */
+
+figure {
+
+    margin: 25px 0;
+
+    text-align: center;
+}
+
+figure img,
+video {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 850px;
+
+    height: auto;
+
+    margin: 0 auto;
+
+    border: 4px solid var(--dark-wood);
+
+    background: #E5D6B5;
+}
+
+figcaption {
+
+    max-width: 850px;
+
+    margin: 12px auto 0;
+
+    font-size: 14px;
+
+    color: var(--dark-wood);
+
+    font-style: italic;
+}
+
+
+/* 10. DIFFICULTY CARDS */
+
+.mode-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+.mode-card {
+
+    padding: 20px 15px;
+
+    background: #F8F2E4;
+
+    border: 3px solid var(--wood);
+
+    text-align: center;
+}
+
+.mode-card h4 {
+
+    font-family: var(--pixel-font);
+
+    font-size: 10px;
+
+    line-height: 1.8;
+}
+
+.mode-card p {
+
+    font-size: 14px;
+
+    margin: 8px 0;
+}
+
+.mode-card strong {
+
+    display: block;
+
+    font-size: 22px;
+
+    margin: 20px 0;
+}
+
+.cozy {
+
+    border-color: #476638;
+
+    color: #476638;
+}
+
+.cozy h4 {
+    color: #476638;
+}
+
+.adventure {
+
+    border-color: #896325;
+
+    color: #896325;
+}
+
+.adventure h4 {
+    color: #896325;
+}
+
+.ultimate {
+
+    border-color: #A64035;
+
+    color: #A64035;
+}
+
+.ultimate h4 {
+    color: #A64035;
+}
+
+
+/* 11. INFORMATION CARDS */
+
+.two-column,
+.code-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin: 25px 0;
+}
+
+.info-card {
+
+    background: #EDE2C8;
+
+    border: 3px solid var(--wood);
+
+    padding: 20px;
+}
+
+.info-card h3,
+.info-card h4 {
+
+    margin-top: 0;
+}
+
+.info-card p {
+
+    font-size: 16px;
+}
+
+
+/* 12. BILL OF MATERIALS TABLE */
+
+.table-wrapper {
+
+    overflow-x: auto;
+
+    margin: 25px 0;
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    border: 3px solid var(--dark-wood);
+
+    font-size: 15px;
+}
+
+th {
+
+    background: var(--dark-wood);
+
+    color: var(--cream);
+
+    text-align: left;
+
+    font-weight: 800;
+
+    padding: 13px;
+}
+
+td {
+
+    padding: 12px;
+
+    border-bottom: 1px solid var(--wood);
+
+    border-right: 1px solid #D5C4A6;
+}
+
+tbody tr:nth-child(even) {
+
+    background: #EDE2C8;
+}
+
+tbody tr:hover {
+
+    background: #E4D8B9;
+}
+
+
+/* 13. SYSTEM DIAGRAM */
+
+.system-diagram {
+
+    max-width: 600px;
+
+    margin: 30px auto;
+
+    padding: 25px;
+
+    background: #EDE2C8;
+
+    border: 3px solid var(--wood);
+
+    text-align: center;
+}
+
+.diagram-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+}
+
+.diagram-box {
+
+    border: 3px solid var(--dark-wood);
+
+    padding: 15px;
+
+    background: var(--cream);
+
+    font-weight: 800;
+}
+
+.arduino-box {
+
+    background: #307C80;
+
+    color: white;
+}
+
+.game-box {
+
+    background: var(--green);
+
+    color: var(--cream);
+}
+
+.diagram-arrow {
+
+    font-size: 28px;
+
+    line-height: 1.5;
+
+    color: var(--dark-wood);
+}
+
+.diagram-caption {
+
+    font-size: 13px;
+
+    margin: 0 0 10px;
+}
+
+.led-row {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+}
+
+.led {
+
+    width: 16px;
+
+    height: 16px;
+
+    border: 2px solid var(--dark-wood);
+
+    border-radius: 50%;
+}
+
+.led.red {
+    background: #D56B4E;
+}
+
+.led.yellow {
+    background: #EFC76B;
+}
+
+.led.green {
+    background: #40B565;
+}
+
+.led.white {
+    background: white;
+}
+
+
+/* 14. CODE SNIPPETS */
+
+pre {
+
+    background: #302A2C;
+
+    color: #F5EDD8;
+
+    padding: 25px;
+
+    border: 4px solid var(--dark-wood);
+
+    overflow-x: auto;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+code {
+    font-family: "Courier New", monospace;
+}
+
+
+/* 15. DESIGN PROCESS TIMELINE */
+
+.timeline {
+
+    border-left: 4px solid var(--wood);
+
+    margin: 30px 0 0 18px;
+
+    padding-left: 25px;
+}
+
+.timeline-item {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    margin-bottom: 30px;
+}
+
+.timeline-item > div:last-child {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.timeline-number {
+
+    flex-shrink: 0;
+
+    width: 40px;
+
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: var(--cream);
+
+    background: var(--green);
+
+    border: 3px solid var(--forest);
+
+    box-shadow: 3px 3px 0 var(--wood);
+
+    font-family: var(--pixel-font);
+
+    font-size: 11px;
+}
+
+.timeline-item h3 {
+
+    margin-top: 0;
+
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+
+    margin-top: 8px;
+}
+
+
+/* 16. COMPLETION MESSAGE */
+
+.completion {
+
+    text-align: center;
+
+    background: #E5D6B5;
+
+    border: 4px solid var(--dark-wood);
+
+    padding: 30px 20px;
+
+    margin-top: 35px;
+}
+
+.completion h3 {
+
+    font-family: var(--pixel-font);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    margin-top: 0;
+}
+
+
+/* 17. FOOTER */
+
+footer {
+
+    background: var(--border);
+
+    color: var(--cream);
+
+    text-align: center;
+
+    padding: 30px 20px;
+
+    border-top: 5px solid var(--wood);
+
+    font-size: 14px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+
+    display: inline-block;
+
+    color: var(--gold);
+
+    margin-top: 15px;
+}
+
+
+/* 18. MOBILE RESPONSIVE DESIGN */
+
+@media screen and (max-width: 700px) {
+
+    .documentation {
+
+        width: 90%;
+
+        margin-top: 25px;
+    }
+
+    .hero {
+
+        padding: 25px 15px;
+    }
+
+    .wood-panel {
+
+        padding: 20px;
+    }
+
+    .mode-grid,
+    .two-column,
+    .code-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .section-navigation {
+
+        position: static;
+    }
+
+    .section-navigation a {
+
+        font-size: 13px;
+
+        padding: 5px 8px;
+    }
+
+    .top-bar span {
+
+        font-size: 8px;
+    }
+
+    .back-link {
+
+        font-size: 13px;
+    }
+
+    .timeline {
+
+        margin-left: 5px;
+
+        padding-left: 12px;
+    }
+
+    .timeline-item {
+
+        gap: 12px;
+    }
+
+    .timeline-number {
+
+        width: 32px;
+
+        height: 32px;
+
+        font-size: 9px;
+    }
+
+    .diagram-row {
+
+        gap: 8px;
+    }
+
+    .diagram-box {
+
+        padding: 10px;
+
+        font-size: 13px;
+    }
+
+    body {
+
+        font-size: 16px;
+    }
+}
+
+
+/* 19. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+    }
+
+    * {
+
+        transition: none !important;
+    }
+}

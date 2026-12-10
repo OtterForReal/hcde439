@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Little Bark - Final Project</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="final.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="top-bar">
+        <a href="index.html" class="back-link">← HCDE 439 Home</a>
+        <span>FINAL PROJECT</span>
+    </header>
+
+    <main class="documentation">
+
+        <!-- Project Title -->
+        <section class="hero">
+
+            <p class="eyebrow">HCDE 439 · FINAL PROJECT</p>
+
+            <h1>LITTLE BARK</h1>
+            <h2>Thor's Backyard</h2>
+
+            <p>Designed and developed by Grace Zhang</p>
+
+            <p>A little dog. A big backyard. A whole lot of adventure.</p>
+
+            <a class="game-button" href="Little-Bark/index.html" target="_blank">
+                PLAY LITTLE BARK
+            </a>
+
+        </section>
+
+        <!-- Section Navigation -->
+        <nav class="section-navigation">
+            <a href="#overview">Overview</a>
+            <a href="#demo">Demo</a>
+            <a href="#technical">Hardware</a>
+            <a href="#code">Code</a>
+            <a href="#process">Process</a>
+            <a href="#reflection">Reflection</a>
+        </nav>
+
+
+        <!-- ======================================
+             1. PROJECT OVERVIEW
+             ====================================== -->
+
+        <section class="wood-panel" id="overview">
+
+            <div class="section-label">LEVEL 01</div>
+
+            <h2>Project Overview</h2>
+
+            <p>
+                Little Bark: Thor's Backyard is an interactive pixel-art
+                game inspired by my dog, Thor. Players control Thor to
+                explore the backyard, collect treats, and avoid enemies
+                such as squirrels and bees.
+            </p>
+
+            <p>
+                I designed a physical game controller using Arduino.
+                Players use a joystick to move Thor and press it to bark.
+                A potentiometer adjusts the bark power, while LEDs and
+                a buzzer provide real-time feedback.
+            </p>
+
+            <p>
+                My goal was to explore how physical computing can make
+                a digital game more interactive and engaging.
+            </p>
+
+            <figure>
+                <img src="final-image/title-screen.png"
+                     alt="Little Bark title screen">
+                <figcaption>The title screen of Little Bark.</figcaption>
+            </figure>
+
+            <h3>Meet the Real Thor!</h3>
+
+            <figure>
+                <img src="final-image/thor-game.jpg"
+                     alt="Thor beside someone playing Little Bark">
+            </figure>
+
+            <p>
+                Thor is the inspiration behind this project. I wanted
+                to turn him into a pixel-art character and create
+                a little adventure based on him.
+            </p>
+
+            <h3>Choose Your Adventure</h3>
+
+            <div class="mode-grid">
+
+                <div class="mode-card cozy">
+                    <h4>COZY MODE</h4>
+                    <p>A relaxing adventure.</p>
+                    <strong>200 points</strong>
+                    <p>10 squirrels and 5 bees</p>
+                    <p>No time limit</p>
+                </div>
+
+                <div class="mode-card adventure">
+                    <h4>ADVENTURE MODE</h4>
+                    <p>A little more challenging.</p>
+                    <strong>350 points</strong>
+                    <p>18 squirrels and 8 bees</p>
+                    <p>No time limit</p>
+                </div>
+
+                <div class="mode-card ultimate">
+                    <h4>ULTIMATE MODE</h4>
+                    <p>Survive the backyard chaos!</p>
+                    <strong>500 points</strong>
+                    <p>25 squirrels and 12 bees</p>
+                    <p>120-second time limit</p>
+                </div>
+
+            </div>
+
+            <h3>Left-Handed and Right-Handed Modes</h3>
+
+            <p>
+                From the user testing during design process, I found it 
+                people would hold the controller differently,
+                so I design this accessible design that players can choose their 
+                controller orientation before starting the game. By rotating the controller 180 degrees,
+                players can use either hand to control the joystick.
+                The game automatically adjusts the joystick directions
+                based on their selection.
+            </p>
+
+        </section>
+
+
+        <!-- ======================================
+             2. FINAL PRODUCT AND DEMO
+             ====================================== -->
+
+        <section class="wood-panel" id="demo">
+
+            <div class="section-label">LEVEL 02</div>
+
+            <h2>Final Product &amp; Demo</h2>
+
+            <h3>Physical Controller</h3>
+
+            <figure>
+                <img src="final-image/controller.jpg"
+                     alt="Final Little Bark controller">
+                <figcaption>My final physical game controller.</figcaption>
+            </figure>
+
+            <div class="two-column">
+
+                <div class="info-card">
+                    <h4>Joystick</h4>
+                    <p>Move Thor, select menu options, and press to bark.</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>Potentiometer</h4>
+                    <p>Turn clockwise to increase bark power and counterclockwise to decrease it.</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>LEDs</h4>
+                    <div class="led-row">
+                        <span class="led red"></span>
+                        <span class="led yellow"></span>
+                        <span class="led green"></span>
+                        <span class="led white"></span>
+                    </div>
+                    <p>Red, yellow, green LEDs display remaining lives and white LED shows gameplay status.</p>
+                </div>
+
+                <div class="info-card">
+                    <h4>Buzzer</h4>
+                    <p>Provides various sound pitches during collecting points, barking, and attacking by the squirrels or bees.</p>
+                </div>
+
+            </div>
+
+            <h3>Gameplay</h3>
+
+            <figure>
+                <img src="final-image/gameplay.gif"
+                     alt="Little Bark gameplay demonstration">
+                <figcaption>Thor exploring the backyard and collecting items.</figcaption>
+            </figure>
+
+            <h3>Full Demo Video</h3>
+
+            <video controls>
+                <source src="final-image/demo.mp4" type="video/mp4">
+            </video>
+
+            <p>
+                <a href="final-image/demo.mov">Open or download the demo video.</a>
+            </p>
+
+            <p>
+                The demo shows how the physical controller interacts
+                with the digital game.
+            </p>
+
+            <div class="completion">
+                <h3>READY TO PLAY?</h3>
+
+                <a class="game-button" href="Little-Bark/index.html" target="_blank">
+                    START GAME
+                </a>
+
+                <p>You can also play using a keyboard.</p>
+
+                <p>
+                    WASD / Arrow Keys: Move<br>
+                    Space: Bark<br>
+                    Q / E: Adjust Power<br>
+                    Enter: Confirm
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             3. TECHNICAL IMPLEMENTATION
+             ====================================== -->
+
+        <section class="wood-panel" id="technical">
+
+            <div class="section-label">LEVEL 03</div>
+
+            <h2>Technical Implementation</h2>
+
+
+            <!-- Schematic -->
+
+            <h3>Circuit Schematic</h3>
+
+            <figure>
+                <a href="final-image/schematic.jpg" target="_blank">
+                    <img src="final-image/schematic.jpg"
+                         alt="Little Bark circuit schematic">
+                </a>
+                <figcaption>Complete schematic of the physical controller.</figcaption>
+            </figure>
+
+            <p>
+                My circuit uses an Arduino Uno, two input devices,
+                and two types of output devices. The joystick and
+                potentiometer are the inputs, while the LEDs and
+                buzzer are the outputs.
+            </p>
+
+            <h3>Arduino Pin Connections</h3>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <tr>
+                        <th>Component</th>
+                        <th>Arduino Pin</th>
+                    </tr>
+
+                    <tr>
+                        <td>Joystick VRx</td>
+                        <td>A0</td>
+                    </tr>
+
+                    <tr>
+                        <td>Joystick VRy</td>
+                        <td>A1</td>
+                    </tr>
+
+                    <tr>
+                        <td>Joystick button</td>
+                        <td>D2</td>
+                    </tr>
+
+                    <tr>
+                        <td>Potentiometer middle pin</td>
+                        <td>A2</td>
+                    </tr>
+
+                    <tr>
+                        <td>Red LED</td>
+                        <td>D3</td>
+                    </tr>
+
+                    <tr>
+                        <td>Yellow LED</td>
+                        <td>D5</td>
+                    </tr>
+
+                    <tr>
+                        <td>Green LED</td>
+                        <td>D6</td>
+                    </tr>
+
+                    <tr>
+                        <td>White LED</td>
+                        <td>D7</td>
+                    </tr>
+
+                    <tr>
+                        <td>Passive buzzer</td>
+                        <td>D8</td>
+                    </tr>
+
+                    <tr>
+                        <td>Joystick and potentiometer power</td>
+                        <td>5V</td>
+                    </tr>
+
+                    <tr>
+                        <td>Ground connections</td>
+                        <td>GND</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+
+            <!-- Resistor Calculation -->
+
+            <h3>Resistor Calculation</h3>
+
+            <p>
+                I used a 220Ω resistor for each LED to limit the
+                current and protect the LED. Assuming the red LED
+                has a forward voltage of 2V, I calculated the
+                current using Ohm's Law.
+            </p>
+
+            <pre><code>V = I × R
+
+I = (5V - 2V) / 220Ω
+
+I = 0.0136A
+
+I = 13.6mA</code></pre>
+
+            <p>
+                The estimated current is below the Arduino Uno's
+                recommended operating current of 20mA per I/O pin.
+                The actual current depends on each LED's forward voltage.
+            </p>
+
+            <p>
+                I also used a 220Ω resistor with the passive buzzer
+                to reduce its drive level and make the sound less
+                distracting. In total, I used five 220Ω resistors.
+            </p>
+
+
+            <!-- Circuit Photos -->
+
+            <h3>Physical Circuit</h3>
+
+            <div class="two-column">
+
+                <figure>
+                    <img src="final-image/circuit1.jpg"
+                         alt="Physical circuit first view">
+                    <figcaption>Physical circuit and wiring.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="final-image/circuit2.jpg"
+                         alt="Physical circuit second view">
+                    <figcaption>Another view of the circuit connections.</figcaption>
+                </figure>
+
+            </div>
+
+            <p>
+                I connected the Arduino's 5V and GND pins to the
+                breadboard power rails. All electronic components
+                share a common ground. Each LED and the buzzer
+                has its own resistor connected in series.
+            </p>
+
+
+            <!-- Technical Write-up -->
+
+            <h3>How Everything Works</h3>
+
+            <h4>Joystick</h4>
+
+            <p>
+                The joystick sends two analog values between 0 and
+                1023 to the Arduino. These values control Thor's
+                horizontal and vertical movement. I added a dead zone
+                of 80 around the center value to prevent unwanted movement.
+            </p>
+
+            <p>
+                The joystick button uses INPUT_PULLUP. It reads HIGH
+                when released and LOW when pressed. Pressing the
+                button makes Thor bark or confirms a menu selection.
+            </p>
+
+            <h4>Potentiometer</h4>
+
+            <p>
+                The potentiometer works as a voltage divider.
+                Its outer pins connect to 5V and GND, and its middle
+                pin connects to A2. The analog reading is converted
+                into a bark power percentage between 0 and 100.
+            </p>
+
+            <pre><code>Power = (1023 - analog value) / 1023 × 100</code></pre>
+
+            <p>
+                I reversed the calculation so turning clockwise
+                increases the bark power. Higher power creates a
+                larger bark range but also a longer cooldown.
+            </p>
+
+            <h4>LED Indicators</h4>
+
+            <table>
+                <tr>
+                    <th>LED Color</th>
+                    <th>Meaning</th>
+                </tr>
+
+                <tr>
+                    <td>Green</td>
+                    <td>Three lives</td>
+                </tr>
+
+                <tr>
+                    <td>Yellow</td>
+                    <td>Two lives</td>
+                </tr>
+
+                <tr>
+                    <td>Red</td>
+                    <td>One life</td>
+                </tr>
+
+                <tr>
+                    <td>White</td>
+                    <td>Game is active</td>
+                </tr>
+            </table>
+
+            <p>
+                The health LEDs change when Thor loses or gains a life.
+                All LEDs turn off when the game ends.
+            </p>
+
+            <h4>Passive Buzzer</h4>
+
+            <p>
+                The Arduino uses the tone() function to generate
+                different sounds. The buzzer plays short sounds when
+                Thor barks, collects items, takes damage, wins, or loses.
+            </p>
+
+            <h4>Serial Communication</h4>
+
+            <p>
+                I used two-way serial communication at 9600 baud
+                to connect the Arduino with JavaScript.
+            </p>
+
+            <p>
+                The Arduino reads the joystick and potentiometer
+                values and sends them to the webpage. JavaScript
+                uses these values to update the game. When a game
+                event happens, JavaScript sends a command back
+                to the Arduino to control the LEDs and buzzer.
+            </p>
+
+        <!-- ======================================
+             4. CODE
+             ====================================== -->
+
+        <section class="wood-panel" id="code">
+
+            <div class="section-label">LEVEL 04</div>
+
+            <h2>Source Code</h2>
+
+            <p>
+                I used Arduino C++ to control the physical components,
+                JavaScript to create the game, and HTML and CSS
+                to design the webpage.
+            </p>
+
+            <div class="code-grid">
+
+                <div class="info-card">
+                    <h3>Arduino Firmware</h3>
+                    <p>Reads the inputs and controls the LEDs and buzzer.</p>
+                    <a class="small-button" href="Little-Bark/Little-Bark.ino" target="_blank">
+                        VIEW CODE
+                    </a>
+                </div>
+
+                <div class="info-card">
+                    <h3>JavaScript</h3>
+                    <p>Controls game logic, graphics, and serial communication.</p>
+                    <a class="small-button" href="Little-Bark/index.js" target="_blank">
+                        VIEW CODE
+                    </a>
+                </div>
+
+                <div class="info-card">
+                    <h3>HTML</h3>
+                    <p>Creates the structure of the game webpage.</p>
+                    <a class="small-button" href="Little-Bark/index.html" download>
+                        DOWNLOAD HTML
+                    </a>
+                </div>
+
+                <div class="info-card">
+                    <h3>CSS</h3>
+                    <p>Creates the cozy pixel-art style.</p>
+                    <a class="small-button" href="Little-Bark/style.css" target="_blank">
+                        VIEW CODE
+                    </a>
+                </div>
+
+            </div>
+
+        <!-- ======================================
+             5. DESIGN PROCESS
+             ====================================== -->
+
+        <section class="wood-panel" id="process">
+
+            <div class="section-label">LEVEL 05</div>
+
+            <h2>Design &amp; Development Process</h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-number">01</div>
+                    <div>
+                        <h3>Initial Idea</h3>
+                        <p>
+                            I wanted to create a game that combines
+                            my interest in gaming and physical computing.
+                            I decided to use my dog Thor as the main
+                            character and create a cozy backyard adventure.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">02</div>
+                    <div>
+                        <h3>Hardware Prototyping</h3>
+                        <p>
+                            I started by testing each electronic component
+                            separately. After making sure the joystick,
+                            potentiometer, LEDs, and buzzer worked,
+                            I connected everything together.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">03</div>
+                    <div>
+                        <h3>Game Development</h3>
+                        <p>
+                            I developed the pixel-art characters,
+                            backyard environment, enemies, and collectibles.
+                            I also added a scrolling camera, health system,
+                            score system, and barking ability.
+                        </p>
+                        <p>
+                            One challenge was connecting the physical
+                            controller with the game. I used serial
+                            communication to allow both systems to
+                            send information to each other.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">04</div>
+                    <div>
+                        <h3>User Testing</h3>
+                        <p>
+                            During testing, I received feedback that
+                            the game was too easy. I added three
+                            difficulty modes with different score
+                            requirements, enemy speeds, and numbers
+                            of enemies.
+                        </p>
+                        <p>
+                            Ultimate Mode also includes a two-minute
+                            time limit, and the enemies become faster
+                            every 30 seconds.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">05</div>
+                    <div>
+                        <h3>Improving the Interaction</h3>
+                        <p>
+                            I noticed that the original game text
+                            was blurry. I increased the canvas resolution
+                            from 320 × 200 to 1280 × 800 to make
+                            the text easier to read while keeping
+                            the pixel-art style.
+                        </p>
+                        <p>
+                            I also adjusted the joystick directions,
+                            reduced the buzzer drive level, and reversed
+                            the potentiometer direction to make the
+                            controller feel more natural.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">06</div>
+                    <div>
+                        <h3>Supporting Different Players</h3>
+                        <p>
+                            I originally designed the controller based
+                            on how I hold it, with my left hand on the
+                            joystick. However, other players may prefer
+                            to use their right hand.
+                        </p>
+                        <p>
+                            To support both preferences, I added a
+                            controller orientation selection screen.
+                            Players can rotate the controller without
+                            changing the wiring.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">07</div>
+                    <div>
+                        <h3>Final Product</h3>
+                        <p>
+                            I brought the hardware and software together
+                            into a physical gaming experience. The controller
+                            combines the input and output components in
+                            one enclosure.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             6. REFLECTION
+             ====================================== -->
+
+        <section class="wood-panel" id="reflection">
+
+            <div class="section-label">FINAL LEVEL</div>
+
+            <h2>Final Reflection</h2>
+
+            <p>
+                One of the most important lessons I learned from
+                this project is that making something functional
+                does not necessarily make it engaging.
+            </p>
+
+            <p>
+                Even when my original game worked, user feedback
+                helped me realize that there were still many
+                things I could improve, such as the game difficulty,
+                controller orientation, and visual readability.
+            </p>
+
+            <p>
+                This project helped me understand that physical
+                computing is not just about connecting hardware
+                and writing code. It is also about understanding
+                how people interact with a system and improving
+                their experience through testing and iteration.
+            </p>
+
+            <p>
+                If I had more time, I would explore adding more
+                levels, different abilities, and customizable
+                characters options.
+            </p>
+
+            <div class="completion">
+
+                <h3>ADVENTURE COMPLETE!</h3>
+
+                <p>Thank you for exploring Little Bark.</p>
+
+                <a class="game-button" href="Little-Bark/index.html" target="_blank">
+                    PLAY AGAIN
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+        <p>Little Bark: Thor's Backyard</p>
+        <p>Grace Zhang · HCDE 439 · Autumn 2026</p>
+        <a href="index.html">Back to Class Homepage</a>
+    </footer>
+
+</body>
+
+</html>

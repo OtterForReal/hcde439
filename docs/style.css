@@ -398,3 +398,24 @@ summary {
     min-height: 0;
   }
 }
+.project-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.project-buttons .project-button {
+    display: inline-block;
+    background-color: #587B40;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.project-buttons .project-button:hover {
+    background-color: #354E26;
+    color: white;
+}

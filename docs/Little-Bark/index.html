@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Little Bark: Thor's Backyard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header>
+            <h1>LITTLE BARK</h1>
+            <h2>Thor's Backyard</h2>
+        </header>
+
+        <div class="game-screen">
+            <canvas id="gameCanvas" width="960" height="600"></canvas>
+        </div>
+
+        <div class="game-controls">
+            <button id="connectButton">
+                Connect Controller
+            </button>
+
+            <button id="startButton">
+                Start Game
+            </button>
+        </div>
+
+        <p id="connectionStatus">
+            Controller Disconnected
+        </p>
+
+        <footer>
+            Move with Joystick | Press to Bark | Turn to Adjust Power
+        </footer>
+
+    </main>
+
+    <script src="index.js"></script>
+
+</body>
+</html>
